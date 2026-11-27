@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Submitted Successfully</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f1f5c, #1d4ed8, #0ea5e9);
+            padding: 40px 16px;
+        }
+
+        .box {
+            width: 100%;
+            max-width: 650px;
+            background: white;
+            padding: 32px;
+            border-radius: 18px;
+            margin: 25px auto;
+            box-shadow: 0 15px 40px rgba(0,0,0,.25);
+        }
+
+        h1 {
+            text-align: center;
+            color: #16a34a;
+            font-size: 27px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+        }
+
+        .item {
+            padding: 15px;
+            margin-top: 15px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+        }
+
+        h3 {
+            margin: 0 0 9px;
+            color: #1d4ed8;
+            font-size: 15px;
+        }
+
+        p {
+            margin: 0;
+            color: #334155;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .status, .priority {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .status {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .priority {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 16px;
+            background: #1d4ed8;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .btn:hover { background: #0f1f5c; }
+
+        .secondary { background: #475569; }
+
+        @media (max-width: 480px) {
+            .box { padding: 22px; }
+            h1 { font-size: 23px; }
+            .actions { flex-direction: column; }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="box">
+        <h1>✅ Complaint Submitted!</h1>
+        <p class="subtitle">Your complaint has been saved successfully.</p>
+
+        <div class="item">
+            <h3>Complaint ID</h3>
+            <p>{{ complaint_id }}</p>
+        </div>
+
+        <div class="item">
+            <h3>Your Complaint</h3>
+            <p>{{ complaint }}</p>
+        </div>
+
+        <div class="item">
+            <h3>AI-Predicted Category</h3>
+            <p>{{ category or "General Complaint" }}</p>
+        </div>
+
+        <div class="item">
+            <h3>Assigned Department</h3>
+            <p>{{ department or "Administration Department" }}</p>
+        </div>
+
+        <div class="item">
+            <h3>Priority</h3>
+            <span class="priority">{{ priority or "Normal" }}</span>
+        </div>
+
+        <div class="item">
+            <h3>Current Status</h3>
+            <span class="status">Pending</span>
+        </div>
+
+        <div class="actions">
+            <a href="{{ url_for('dashboard') }}" class="btn">
+                View My Dashboard
+            </a>
+
+            <a href="{{ url_for('complaint') }}" class="btn secondary">
+                Submit Another Complaint
+            </a>
+        </div>
+    </main>
+</body>
+</html>

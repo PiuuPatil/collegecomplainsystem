@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Management Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eff6ff;
+            color: #1e3a8a;
+        }
+
+        nav {
+            background: #1d4ed8;
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h2 {
+            margin: 0;
+        }
+
+        nav a {
+            color: white;
+            background: #dc2626;
+            padding: 10px 16px;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        nav a:hover {
+            background: #b91c1c;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1400px;
+            margin: 25px auto;
+        }
+
+        .welcome, .card, .section-box {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #00000010;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin: 22px 0;
+        }
+
+        .card {
+            border-top: 4px solid #2563eb;
+        }
+
+        .card h3 {
+            color: #2563eb;
+            font-size: 16px;
+        }
+
+        .number {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 0;
+        }
+
+        .section-box {
+            margin-top: 22px;
+        }
+
+        .section-title {
+            color: #1e40af;
+            margin-top: 0;
+        }
+
+        .department-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .department-card {
+            display: block;
+            background: #f5f8ff;
+            border: 1px solid #dbeafe;
+            border-left: 5px solid #2563eb;
+            border-radius: 10px;
+            padding: 20px;
+            color: #1e40af;
+            text-decoration: none;
+        }
+
+        .department-card:hover {
+            background: #dbeafe;
+        }
+
+        .department-count {
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .back-link {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 7px;
+            text-decoration: none;
+            margin-bottom: 18px;
+        }
+
+        .back-link:hover {
+            background: #1d4ed8;
+        }
+
+        /* Improved Complaint Table Alignment */
+
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid #dbeafe;
+            border-radius: 9px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1500px;
+            border-collapse: collapse;
+            table-layout: fixed;
+            background: white;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #dbeafe;
+            text-align: left;
+            vertical-align: middle;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        th {
+            background: #dbeafe;
+            color: #1e3a8a;
+            font-weight: 700;
+            white-space: normal;
+        }
+
+        tbody tr:hover {
+            background: #f8fbff;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        td {
+            overflow-wrap: break-word;
+            word-break: normal;
+        }
+
+        .complaint-text {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .email-text {
+            overflow-wrap: anywhere;
+        }
+
+        select, button {
+            padding: 9px 10px;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 13px;
+        }
+
+        select {
+            width: 100%;
+            border: 1px solid #bfdbfe;
+            background: white;
+            color: #1e3a8a;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .status-form {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 110px;
+        }
+
+        .status-form button {
+            width: 100%;
+        }
+
+        /* Resolution Proof Design */
+
+        .proof-cell {
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .proof-form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 9px;
+            width: 100%;
+        }
+
+        .proof-form input[type="file"] {
+            display: block;
+            width: 100%;
+            max-width: 180px;
+            font-size: 12px;
+            color: #334155;
+        }
+
+        .upload-btn {
+            width: 140px;
+            padding: 10px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-weight: 600;
+        }
+
+        .upload-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .proof-image {
+            display: block;
+            width: 115px;
+            height: 78px;
+            object-fit: cover;
+            margin: 0 auto;
+            border-radius: 8px;
+            border: 1px solid #bfdbfe;
+        }
+
+        .proof-success {
+            color: #15803d;
+            font-size: 12px;
+            font-weight: 700;
+            margin: 7px 0 0;
+            text-align: center;
+        }
+
+        .empty {
+            padding: 20px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        .footer {
+            text-align: center;
+            margin: 25px 0;
+            color: #64748b;
+        }
+
+        @media (max-width: 900px) {
+            .summary-grid, .department-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .container {
+                width: 95%;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .summary-grid, .department-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav h2 {
+                font-size: 19px;
+            }
+
+            .welcome, .section-box {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h2>Management Dashboard</h2>
+    <a href="{{ url_for('management_logout') }}">Logout</a>
+</nav>
+
+<main class="container">
+
+    <section class="welcome">
+        <h1>
+            Welcome, {{ session.get('management_name', 'College Management') }}!
+        </h1>
+        <p>
+            View AI-predicted complaints department-wise and update complaint status.
+        </p>
+    </section>
+
+    <section class="summary-grid">
+        <div class="card">
+            <h3>Total Complaints</h3>
+            <p class="number">{{ total }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Pending Complaints</h3>
+            <p class="number">{{ pending }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Resolved Complaints</h3>
+            <p class="number">{{ resolved }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Departments</h3>
+            <p class="number">{{ departments|length }}</p>
+        </div>
+    </section>
+
+    {% if not selected_department %}
+
+    <!-- MAIN PAGE: ONLY DEPARTMENT BOXES -->
+
+    <section class="section-box">
+        <h2 class="section-title">Department-wise Complaints</h2>
+
+        <div class="department-grid">
+            {% for dept in departments %}
+
+            <a class="department-card"
+               href="{{ url_for('admin_dashboard', department=dept) }}">
+
+                <h3>{{ dept }}</h3>
+
+                <p class="department-count">
+                    {{ department_counts.get(dept, 0) }}
+                </p>
+
+                <span>Complaints · Click to view</span>
+
+            </a>
+
+            {% endfor %}
+        </div>
+    </section>
+
+    {% else %}
+
+    <!-- SHOW ONLY AFTER CLICKING A DEPARTMENT -->
+
+    <section class="section-box">
+
+        <a class="back-link"
+           href="{{ url_for('admin_dashboard') }}">
+            ← Back to Departments
+        </a>
+
+        <h2 class="section-title">
+            {{ selected_department }} Complaints
+        </h2>
+
+        {% if complaints %}
+
+        <div class="table-scroll">
+
+            <table>
+
+                <colgroup>
+                    <col style="width: 110px;">
+                    <col style="width: 180px;">
+                    <col style="width: 220px;">
+                    <col style="width: 170px;">
+                    <col style="width: 150px;">
+                    
+                    <col style="width: 135px;">
+                    <col style="width: 110px;">
+                    <col style="width: 195px;">
+                    <col style="width: 140px;">
+                </colgroup>
+
+                <thead>
+                    <tr>
+                        <th>Complaint ID</th>
+                        <th>Student Email</th>
+                        <th>Complaint</th>
+                        <th>AI Category</th>
+                        <th>Department</th>
+                        
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Upload Resolution Proof</th>
+                        <th>Update Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for c in complaints %}
+
+                    <tr>
+
+                        <td>{{ c.complaint_id }}</td>
+
+                        <td class="email-text">
+                            {{ c.student_email }}
+                        </td>
+
+                        <td class="complaint-text">
+                            {{ c.complaint }}
+                        </td>
+
+                        <td>
+                            {{ c.category or 'Not categorized' }}
+                        </td>
+
+                        <td>
+                            {{ c.department or 'Unassigned' }}
+                        </td>
+
+                        
+
+                        <td>
+                            {{ c.created_at or '-' }}
+                        </td>
+
+                        <td>
+                            {{ c.status or 'Pending' }}
+                        </td>
+
+                        <!-- RESOLUTION PROOF COLUMN -->
+
+                        <td class="proof-cell">
+
+                            {% if c.resolution_proof %}
+
+                                <a href="{{ url_for('static', filename='resolution_proofs/' + c.resolution_proof) }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+
+                                    <img
+                                        src="{{ url_for('static', filename='resolution_proofs/' + c.resolution_proof) }}"
+                                        class="proof-image"
+                                        alt="Resolution Proof">
+
+                                </a>
+
+                                <p class="proof-success">
+                                    ✓ Proof Uploaded
+                                </p>
+
+                            {% else %}
+
+                                <!-- Upload Proof Available for ALL Statuses -->
+
+                                <form method="POST"
+                                      action="{{ url_for('upload_proof', complaint_db_id=c.id) }}"
+                                      enctype="multipart/form-data"
+                                      class="proof-form">
+
+                                    <input type="file"
+                                           name="proof_image"
+                                           accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"
+                                           required>
+
+                                    <button type="submit" class="upload-btn">
+                                        Upload Proof
+                                    </button>
+
+                                </form>
+
+                            {% endif %}
+                            {% if c.resolution_proof %}
+    <p><b>Resolution Proof:</b></p>
+    <img src="{{ url_for('static', filename='resolution_proofs/' + c.resolution_proof) }}"
+         width="250"
+         style="border-radius: 8px;">
+{% endif %}
+
+                        </td>
+
+                        <!-- UPDATE STATUS COLUMN -->
+
+                        <td>
+
+                            <form method="POST"
+                                  action="{{ url_for('update_status', complaint_db_id=c.id) }}"
+                                  class="status-form">
+
+                                <select name="status" required>
+
+                                    <option value="Pending"
+                                        {% if c.status == 'Pending' %}selected{% endif %}>
+                                        Pending
+                                    </option>
+
+                                    <option value="In Progress"
+                                        {% if c.status == 'In Progress' %}selected{% endif %}>
+                                        In Progress
+                                    </option>
+
+                                    <option value="Resolved"
+                                        {% if c.status == 'Resolved' %}selected{% endif %}>
+                                        Resolved
+                                    </option>
+
+                                </select>
+
+                                <button type="submit">Save</button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+            <p class="empty">
+                No complaints found for this department.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+    {% endif %}
+
+    <p class="footer">
+        AI Powered College Complaint Management System
+    </p>
+
+</main>
+
+</body>
+</html>

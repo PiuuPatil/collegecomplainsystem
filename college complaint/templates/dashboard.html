@@ -1,0 +1,595 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | College Complaint Portal</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .navbar {
+            background: #17365d;
+            color: white;
+            padding: 17px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: #28558a;
+        }
+
+        .logout {
+            background: #b91c1c;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: 32px auto;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            color: #17365d;
+            margin-bottom: 10px;
+            font-size: 29px;
+        }
+
+        .welcome p {
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        .department {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 7px 12px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 18px;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: #17365d;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #28558a;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #17365d;
+            border: 1px solid #cbd5e1;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 23px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 3px 12px #00000008;
+            border-top: 4px solid #28558a;
+        }
+
+        .stat-card h3 {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 14px;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #17365d;
+        }
+
+        .pending-card {
+            border-top-color: #d97706;
+        }
+
+        .resolved-card {
+            border-top-color: #16a34a;
+        }
+
+        .card {
+            background: white;
+            padding: 24px;
+            margin-bottom: 26px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 3px 12px #00000008;
+        }
+
+        .card h2 {
+            color: #17365d;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 13px;
+            vertical-align: top;
+        }
+
+        th {
+            background: #f1f5f9;
+            color: #475569;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+
+        .complaint-text {
+            max-width: 280px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .resolution-proof {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .resolution-proof p {
+            font-size: 12px;
+            color: #15803d;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .resolution-proof img {
+            width: 150px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            display: block;
+            cursor: pointer;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .progress {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .resolved {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .other {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 32px 12px;
+            color: #64748b;
+            line-height: 1.8;
+        }
+
+        .empty p {
+            margin-top: 7px;
+        }
+
+        #about {
+            scroll-margin-top: 20px;
+        }
+
+        #about p {
+            color: #64748b;
+            line-height: 1.8;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            padding: 24px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 850px) {
+            .navbar {
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                width: 100%;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .welcome h1 {
+                font-size: 24px;
+            }
+
+            .card {
+                padding: 16px;
+            }
+
+            .nav-links a {
+                padding: 8px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+
+        <div class="brand">
+            College Complaint Portal
+        </div>
+
+        <div class="nav-links">
+
+            <a href="{{ url_for('dashboard') }}" class="active">
+                Home
+            </a>
+
+            <a href="{{ url_for('complaint') }}">
+                Submit Complaint
+            </a>
+
+            <a href="#my-complaints">
+                Track Complaints
+            </a>
+
+            <a href="#about">
+                About Us
+            </a>
+
+            <a href="{{ url_for('logout') }}" class="logout">
+                Logout
+            </a>
+
+        </div>
+    </nav>
+
+
+    <main class="container">
+
+        <!-- WELCOME -->
+        <section class="welcome" id="home">
+
+            <h1>
+                Welcome, {{ session.get('student_name', 'Student') }}!
+            </h1>
+
+            <p>
+                Welcome to your student dashboard. Submit a complaint
+                and track its progress from one place.
+            </p>
+
+            <span class="department">
+                Department:
+                {{ session.get('student_department', 'Student') }}
+            </span>
+
+        </section>
+
+
+        <!-- ACTION BUTTONS -->
+        <div class="actions">
+
+            <a class="btn btn-primary"
+               href="{{ url_for('complaint') }}">
+                + Submit New Complaint
+            </a>
+
+            <a class="btn btn-secondary" href="#my-complaints">
+                Track My Complaints
+            </a>
+
+        </div>
+
+
+        <!-- SUMMARY CALCULATION -->
+        {% set total_count = complaints|length %}
+        {% set pending_count = namespace(value=0) %}
+        {% set resolved_count = namespace(value=0) %}
+
+        {% for item in complaints %}
+
+            {% set current_status = item["status"] or "Pending" %}
+
+            {% if current_status == "Pending" %}
+                {% set pending_count.value = pending_count.value + 1 %}
+
+            {% elif current_status == "Resolved" %}
+                {% set resolved_count.value = resolved_count.value + 1 %}
+            {% endif %}
+
+        {% endfor %}
+
+
+        <!-- SUMMARY CARDS -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <h3>My Total Complaints</h3>
+                <div class="stat-number">{{ total_count }}</div>
+            </div>
+
+            <div class="stat-card pending-card">
+                <h3>Pending Complaints</h3>
+                <div class="stat-number">{{ pending_count.value }}</div>
+            </div>
+
+            <div class="stat-card resolved-card">
+                <h3>Resolved Complaints</h3>
+                <div class="stat-number">{{ resolved_count.value }}</div>
+            </div>
+
+        </section>
+
+
+        <!-- STUDENT COMPLAINTS -->
+        <section class="card" id="my-complaints">
+
+            <h2>My Complaints & Status</h2>
+
+            {% if complaints %}
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Complaint ID</th>
+                                <th>Complaint Details</th>
+                                <th>AI Category</th>
+                                <th>Department</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for item in complaints %}
+
+                            <tr>
+
+                                <td>
+                                    {{ item["complaint_id"] }}
+                                </td>
+
+                                <!-- COMPLAINT DETAILS -->
+                                <td class="complaint-text">
+
+                                    {{ item["complaint"] }}
+
+                                    <!-- RESOLUTION PROOF -->
+                                    {% if item["resolution_proof"] %}
+
+                                        <div class="resolution-proof">
+
+                                            <p>
+                                                Department Resolution Proof:
+                                            </p>
+
+                                            <a href="{{ url_for('static', filename='resolution_proofs/' + item['resolution_proof']) }}"
+                                               target="_blank"
+                                               rel="noopener noreferrer">
+
+                                                <img
+                                                    src="{{ url_for('static', filename='resolution_proofs/' + item['resolution_proof']) }}"
+                                                    alt="Department Resolution Proof">
+
+                                            </a>
+
+                                        </div>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td>
+                                    {{ item["category"] or "Uncategorized" }}
+                                </td>
+
+                                <td>
+                                    {{ item["department"] or "Unassigned" }}
+                                </td>
+
+                                <td>
+                                    {{ item["priority"] or "Normal" }}
+                                </td>
+
+                                <!-- STATUS -->
+                                <td>
+
+                                    {% set status = item["status"] or "Pending" %}
+
+                                    {% if status == "Pending" %}
+
+                                        <span class="badge pending">
+                                            Pending
+                                        </span>
+
+                                    {% elif status == "In Progress" %}
+
+                                        <span class="badge progress">
+                                            In Progress
+                                        </span>
+
+                                    {% elif status == "Resolved" %}
+
+                                        <span class="badge resolved">
+                                            Resolved
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="badge other">
+                                            {{ status }}
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td>
+                                    {{ item["created_at"] or "N/A" }}
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty">
+
+                    <h3>No complaints submitted yet.</h3>
+
+                    <p>
+                        Click Submit New Complaint to register your first complaint.
+                    </p>
+
+                    <a class="btn btn-primary"
+                       href="{{ url_for('complaint') }}">
+                        Submit Complaint
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+        <section class="card" id="about">
+
+            <h2>About the Portal</h2>
+
+            <p>
+                The College Complaint Portal helps students report
+                college-related problems. The AI model predicts a complaint
+                category, and the system assigns the complaint to the
+                appropriate department. Students can track the status of
+                their own complaints after submission.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        College Complaint Management System | Student Dashboard
+    </footer>
+
+</body>
+</html>

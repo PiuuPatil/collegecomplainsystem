@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit College Complaint</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 40px 16px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f1f5c, #1d4ed8, #0ea5e9);
+        }
+
+        .box {
+            width: 100%;
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 32px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1d4ed8;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .student {
+            padding: 12px;
+            margin: 20px 0;
+            border-radius: 8px;
+            background: #eff6ff;
+            color: #1e40af;
+        }
+
+        label {
+            display: block;
+            margin: 20px 0 8px;
+            font-weight: bold;
+            color: #222;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 170px;
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: Arial, sans-serif;
+            resize: vertical;
+        }
+
+        textarea:focus {
+            outline: 2px solid #93c5fd;
+            border-color: #1d4ed8;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 22px;
+            border: none;
+            border-radius: 8px;
+            background: #1d4ed8;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0f1f5c;
+        }
+
+        button:disabled {
+            background: #64748b;
+            cursor: wait;
+        }
+
+        .links {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .links a {
+            color: #1d4ed8;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        .note {
+            margin-top: 18px;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 480px) {
+            .box {
+                padding: 22px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <h1>📝 Register College Complaint</h1>
+
+        <p class="subtitle">
+            Describe your college problem clearly.
+            Our system will predict its category and department.
+        </p>
+
+        {% if session.get('student_name') %}
+        <div class="student">
+            Logged in as:
+            <strong>{{ session.get('student_name') }}</strong>
+        </div>
+        {% endif %}
+
+        <form action="{{ url_for('complaint') }}"
+              method="POST"
+              id="complaintForm">
+
+            <label for="complaint">Describe Your Complaint</label>
+
+            <textarea
+                id="complaint"
+                name="complaint"
+                rows="7"
+                minlength="5"
+                maxlength="3000"
+                placeholder="Example: Computers in the computer laboratory are not working."
+                required
+            ></textarea>
+
+            <button type="submit" id="submitButton">
+                Submit Complaint
+            </button>
+        </form>
+
+        <p class="note">
+            After submission, your complaint will be saved and assigned
+            a complaint ID. You can check its status on your dashboard.
+        </p>
+
+        <div class="links">
+            <a href="{{ url_for('dashboard') }}">← Student Dashboard</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("complaintForm").addEventListener("submit", function () {
+            const button = document.getElementById("submitButton");
+            button.disabled = true;
+            button.textContent = "Submitting Complaint...";
+        });
+    </script>
+</body>
+</html>

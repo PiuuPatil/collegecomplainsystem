@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Powered College Complaint Portal</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(
+                135deg,
+                #0f1f5c,
+                #1d4ed8,
+                #0ea5e9
+            );
+            color: white;
+        }
+
+        nav {
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            background: rgba(0, 0, 0, 0.15);
+        }
+
+        nav h2 {
+            margin: 0;
+            font-size: 23px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 70px auto;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 42px;
+            margin-bottom: 18px;
+        }
+
+        .intro {
+            max-width: 750px;
+            margin: 0 auto;
+            color: #e5e7eb;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-top: 45px;
+        }
+
+        .card {
+            padding: 30px 22px;
+            background: rgba(255, 255, 255, 0.13);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 18px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .card h2 {
+            font-size: 23px;
+        }
+
+        .card p {
+            color: #e5e7eb;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 12px 22px;
+            background: white;
+            color: #1d4ed8;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #dbeafe;
+        }
+
+        footer {
+            padding: 25px;
+            text-align: center;
+            color: #dbeafe;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+
+            .container {
+                margin: 45px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>🏫 College Complaint Portal</h2>
+
+        <div>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('about') }}">About</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <h1>AI Powered College Complaint Management System</h1>
+
+        <p class="intro">
+            A smart and transparent platform for students to register
+            college complaints online. Artificial Intelligence helps
+            categorize complaints and supports efficient resolution.
+        </p>
+
+        <section class="cards">
+
+            <div class="card">
+                <h2>🎓 Student Portal</h2>
+
+                <p>
+                    Register complaints, submit issues and track
+                    complaint status.
+                </p>
+
+                <a class="btn" href="{{ url_for('login') }}">
+                    Student Login
+                </a>
+
+                <a class="btn" href="{{ url_for('register') }}">
+                    Student Register
+                </a>
+            </div>
+
+            <div class="card">
+                <h2>🏢 Management Portal</h2>
+
+                <p>
+                    View complaints, monitor departments and update
+                    complaint resolution status.
+                </p>
+
+                <a class="btn" href="{{ url_for('management_login') }}">
+                    Management Login
+                </a>
+
+                <a class="btn" href="{{ url_for('management_register') }}">
+                    Management Register
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        AI Powered College Complaint Management System
+    </footer>
+
+</body>
+</html>
